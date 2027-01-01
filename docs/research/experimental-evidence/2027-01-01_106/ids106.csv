@@ -1,0 +1,337 @@
+nodeid,historical,live,relation,gaps,credit
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B],17,17,one to one,17,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E],17,0,historical E,17,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B],55,55,one to one,55,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E],55,0,historical E,55,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B],30,30,one to one,30,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E],30,0,historical E,30,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B],17,17,one to one,17,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E],17,0,historical E,17,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B],4,4,one to one,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E],4,0,historical E,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B],8,8,one to one,8,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E],8,0,historical E,8,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B],4,4,one to one,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E],4,0,historical E,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B],4,4,one to one,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E],4,0,historical E,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B],19,19,one to one,19,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E],19,0,historical E,19,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B],61,61,one to one,61,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E],61,0,historical E,61,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B],34,34,one to one,34,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E],34,0,historical E,34,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B],19,19,one to one,19,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E],19,0,historical E,19,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B],59,59,one to one,59,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-E],59,0,historical E,59,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B],30,30,one to one,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E],30,0,historical E,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B],4,4,one to one,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E],4,0,historical E,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B],32,32,one to one,31,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E],32,0,historical E,31,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B],30,30,one to one,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E],30,0,historical E,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B],30,30,one to one,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E],30,0,historical E,29,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B],12,12,one to one,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E],12,0,historical E,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B],102,102,one to one,101,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E],102,0,historical E,101,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B],4,4,one to one,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E],4,0,historical E,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B],4,4,one to one,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E],4,0,historical E,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B],4,4,one to one,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E],4,0,historical E,3,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B],8,8,one to one,7,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E],8,0,historical E,7,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B],34,34,one to one,33,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E],34,0,historical E,33,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B],32,32,one to one,31,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E],32,0,historical E,31,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B],12,12,one to one,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E],12,0,historical E,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B],106,106,one to one,105,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E],106,0,historical E,105,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B],51,51,one to one,50,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-E],51,0,historical E,50,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B],56,56,one to one,55,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-E],56,0,historical E,55,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B],54,54,one to one,53,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-E],54,0,historical E,53,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B],4,4,one to one,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E],4,0,historical E,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B],12,12,one to one,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E],12,0,historical E,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B],4,4,one to one,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E],4,0,historical E,4,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B],12,12,one to one,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E],12,0,historical E,12,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B],59,59,one to one,58,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E],59,0,historical E,58,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B],0,0,no visits,0,0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E],0,0,historical E,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_selector_exception_identity],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx],30,30,one to one,30,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy],32,32,one to one,32,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY],17,17,one to one,17,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT],55,55,one to one,55,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH],30,30,one to one,30,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL],17,17,one to one,17,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT],8,8,one to one,8,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY],19,19,one to one,19,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT],61,61,one to one,61,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH],34,34,one to one,34,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL],19,19,one to one,19,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D],59,59,one to one,59,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx],30,30,one to one,29,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference],4,4,one to one,3,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy],32,32,one to one,31,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints],30,30,one to one,29,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload],30,30,one to one,29,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing],12,12,one to one,12,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties],102,102,one to one,101,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old],4,4,one to one,3,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints],4,4,one to one,3,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload],4,4,one to one,3,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties],8,8,one to one,7,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints],34,34,one to one,33,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload],32,32,one to one,31,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing],12,12,one to one,12,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties],106,106,one to one,105,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk],51,51,one to one,50,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch],56,56,one to one,55,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end],54,54,one to one,53,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed],12,12,one to one,12,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed],12,12,one to one,12,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping],59,59,one to one,58,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_collapse_parallel],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_duplicate_both_loop],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_false_exact_cap],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_fifo_to_lifo],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_mark_on_pop],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_reverse_direction],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_step_off_by_one],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_visited_before_exam],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops],69,69,one to one,69,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two],51,51,one to one,51,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond],64,64,one to one,64,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector],41,41,one to one,41,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming],38,38,one to one,38,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated],9,9,one to one,9,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap],33,33,one to one,33,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap],33,33,one to one,33,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap],4,4,one to one,4,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops],65,65,one to one,65,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two],57,57,one to one,57,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond],72,72,one to one,72,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector],43,43,one to one,43,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming],42,42,one to one,42,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated],11,11,one to one,11,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap],31,31,one to one,31,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap],31,31,one to one,31,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_adjacency],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_depth],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_direction],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_iterable],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_membership],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_steps],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_visited],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops],138,69,two to one,138,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two],102,51,two to one,102,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond],128,64,two to one,128,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector],82,41,two to one,82,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming],76,38,two to one,76,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated],18,9,two to one,18,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap],66,33,two to one,66,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap],66,33,two to one,66,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops],130,65,two to one,130,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two],114,57,two to one,114,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond],144,72,two to one,144,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector],86,43,two to one,86,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming],84,42,two to one,84,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated],22,11,two to one,22,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap],62,31,two to one,62,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap],62,31,two to one,62,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias],8,4,two to one,8,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice],0,0,no visits,0,0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple],0,0,no visits,0,0

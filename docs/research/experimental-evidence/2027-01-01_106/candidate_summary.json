@@ -1,0 +1,17 @@
+{
+  "candidate": "f06d8b56018f7db99d3aa8b83324d8a44ba18d36",
+  "checked_rejected": 3336,
+  "controls": {
+    "payload": 512,
+    "reference": 776,
+    "token": 2048
+  },
+  "credit": 0,
+  "legacy_accepted": 1288,
+  "legacy_rejected": 2048,
+  "records": {
+    "networkx": 298,
+    "scipy": 214
+  },
+  "replay": "c11004d3f622eaeb2eb027ba024e8bebcc2f7b35de7f7acbdac05716332672d7"
+}
