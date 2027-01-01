@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 env:
-  CANDIDATE: '7c9442302102f5c9d5d69e993d730e77ed9a9138'
+  CANDIDATE: '1593da0f19d13667fddc489df157869f77f91ced'
 jobs:
   validate:
     name: Validate selected branch using main engine
@@ -18,7 +18,7 @@ jobs:
       - name: Checkout requested development branch
         uses: actions/checkout@v4
         with:
-          ref: '7c9442302102f5c9d5d69e993d730e77ed9a9138'
+          ref: '1593da0f19d13667fddc489df157869f77f91ced'
           path: source
           persist-credentials: false
 
@@ -144,7 +144,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           path: stage
-          ref: '7c9442302102f5c9d5d69e993d730e77ed9a9138'
+          ref: '1593da0f19d13667fddc489df157869f77f91ced'
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -176,8 +176,8 @@ jobs:
           with zipfile.ZipFile('prior.zip') as f:
               old=json.loads(f.read('stage.json'))
           current=json.load(open('results/stage.json'))
-          assert current.pop('commit')=='7c9442302102f5c9d5d69e993d730e77ed9a9138'
-          assert current.pop('tree')=='85c4ccf8b8d9406679a9921833e2e05ebf531948'
+          assert current.pop('commit')=='1593da0f19d13667fddc489df157869f77f91ced'
+          assert current.pop('tree')=='031b9fb12ecf4d118cc4f85d7d248cfe4be3d5b6'
           assert old.pop('commit')=='f06d8b56018f7db99d3aa8b83324d8a44ba18d36'
           assert old.pop('tree')=='23c5b91654e67add4c54401e43b45840f7db6b57'
           assert json.dumps(old,sort_keys=True)==json.dumps(current,sort_keys=True)

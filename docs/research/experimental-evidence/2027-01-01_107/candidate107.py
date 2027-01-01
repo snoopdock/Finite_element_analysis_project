@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'2027-01-01_105'))
 import probe105 as parent
 routes,o=parent.routes,parent.o
-PINS=dict(parent.PINS,stage='7c9442302102f5c9d5d69e993d730e77ed9a9138')
+PINS=dict(parent.PINS,stage='1593da0f19d13667fddc489df157869f77f91ced')
 TARGETS = set(map(str,range(92,96)))
 
 
