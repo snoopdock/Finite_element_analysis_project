@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S106_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "0bd637159f21c2b4d397757dcb39daa13076abf6",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "ec164f4756ecb32bca33cc5938eed021311a2c07",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "558b6345d50efbd723b008c9954ca0b52e6b116c",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "358f9dfcd53e617e616f0d76cde646d22152c036"
+}
+S106_TAIL = "\n## S1.106 — Occurrence, payload, backend reference and result binding\n\n[Ledger and qualification evidence](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_106/) · Summary SHA-256 c2a1f038c2496798dbc92cc69201f2fc2652000f6fd0b5cc93a09f0210c41fa6\n\nSites 72–91 contribute 5,278 gaps across 162 IDs. Preserve the 34 direct links and 17 historical E references at site 91 separately. The historical expressions rejected 15,141 ordinary changes but accepted 1,923 Boolean replacements of payload variants or reference integers. A strict occurrence token does not guarantee type-sensitive payload or reference binding.\n\nThe 274 current procedures include 101 matching ordered sequences and 25 with two historical sequences for one current sequence. Another 148 have no selected visits. Keep the 62 historical E IDs separate. The test-only checker compares records against canonical fixture positions with projection_equal. It preserves original outcomes and does not modify production or legacy observers.\n\nS1.104–106 classify 18,722 disjoint gaps. Another 17,920 are outside these reviews. All 36,642 remain unmatched for credit. Preserve all 336 failures. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S106_TREE = "ea360516e1ff103ad775e10c053bc651547fa6c3"
+
 S105_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "2e636e61ee0bc033251772638e9606906d8c499d",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "79c0f7a992737999f5a82896885294ef7ac955e3",
@@ -3950,7 +3959,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s106_predecessor_rows(rows):
+    restored = restore_rows(rows, S106_ORIGINALS, set())
+    assert git_tree(restored) == S106_TREE
+    return restored
+
+
 def s105_predecessor_rows(rows):
+    rows = s106_predecessor_rows(rows)
     restored = restore_rows(rows, S105_ORIGINALS, set())
     assert git_tree(restored) == S105_TREE
     return restored
@@ -4087,7 +4103,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4126,6 +4142,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S106_TAIL)
+    raw = raw[:-len(S106_TAIL)]
+    assert blob_id(raw) == S106_ORIGINALS[path]
     assert raw.endswith(S105_TAIL)
     raw = raw[:-len(S105_TAIL)]
     assert blob_id(raw) == S105_ORIGINALS[path]
@@ -19106,6 +19125,16 @@ def s87_review(rows, record):
     owner = NativeAdapterGraphTraversalEngine
     method = owner._candidate_edges
     assert method.__closure__[method.__code__.co_freevars.index("__class__")].cell_contents is owner
+    s106_controls()
+    scope106 = s106_scope(selected)
+    assert len(scope106) == 162 and len(scope106 & alternate) == 36
+    assert c09_1_digest(scope106) == "5dc0d716d3ff55e4103da515e0ba55f5484363fad93472325a0d3066e3ef7b1d"
+    capture106 = "tests/structural_organization/test_f2k5b_occurrence_observation.py"
+    assert tracked[capture106] == blob_id((ROOT/capture106).read_bytes()) == "5b2bc5c4f373a48b759af2ea403957bed03ade32"
+    record("s106_review",json.dumps(dict(predecessor=S106_TREE,inventory=c09_1_digest(scope106),
+        summary_sha256="c2a1f038c2496798dbc92cc69201f2fc2652000f6fd0b5cc93a09f0210c41fa6",
+        sites=list(range(72,92)),ids=len(scope106),historical_E=len(scope106 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s105_review",json.dumps(dict(predecessor=S105_TREE,inventory=c09_1_digest(scope105),
         summary_sha256="ad3a5327128da7a2b6cca40970a82efc2a6a952424a6143b7450516b93a1d1a9",
         sites=[189,190,191,192,193,194,196,197,198,338,339],ids=len(scope105),prefix=len(blob98)*2,
@@ -19191,6 +19220,190 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s106_scope(selected):
+    # Explicit historical parameter names. Retain both architecture IDs separately.
+    groups = {
+        "test_qualified_prior_control_on_actual_variant": [
+            "consumer_networkx_DEPENDENCY",
+            "consumer_networkx_IMPACT",
+            "consumer_networkx_PATH",
+            "consumer_networkx_STRUCTURAL",
+            "consumer_reference_DEPENDENCY",
+            "consumer_reference_IMPACT",
+            "consumer_reference_PATH",
+            "consumer_reference_STRUCTURAL",
+            "consumer_scipy_DEPENDENCY",
+            "consumer_scipy_IMPACT",
+            "consumer_scipy_PATH",
+            "consumer_scipy_STRUCTURAL",
+            "exclusion_D",
+            "p5_alias_old_networkx",
+            "p5_alias_old_reference",
+            "p5_alias_old_scipy",
+            "p5_networkx_both_endpoints",
+            "p5_networkx_equal_payload",
+            "p5_networkx_missing",
+            "p5_networkx_reverse_ties",
+            "p5_owned_alias_old",
+            "p5_reference_both_endpoints",
+            "p5_reference_equal_payload",
+            "p5_reference_reverse_ties",
+            "p5_scipy_both_endpoints",
+            "p5_scipy_equal_payload",
+            "p5_scipy_missing",
+            "p5_scipy_reverse_ties",
+            "p7_cross_walk",
+            "p7_missing_batch",
+            "p7_missing_end",
+            "p7_networkx_bypass",
+            "p7_networkx_ignored_perturbed",
+            "p7_scipy_bypass",
+            "p7_scipy_ignored_perturbed",
+            "p7_wrong_mapping"
+        ],
+        "test_actual_focused_control": [
+            "alias_networkx",
+            "alias_reference",
+            "alias_reference_owned",
+            "alias_scipy",
+            "alias_swap",
+            "control_consumer_networkx_DEPENDENCY",
+            "control_consumer_networkx_IMPACT",
+            "control_consumer_networkx_PATH",
+            "control_consumer_networkx_STRUCTURAL",
+            "control_consumer_reference_DEPENDENCY",
+            "control_consumer_reference_IMPACT",
+            "control_consumer_reference_PATH",
+            "control_consumer_reference_STRUCTURAL",
+            "control_consumer_scipy_DEPENDENCY",
+            "control_consumer_scipy_IMPACT",
+            "control_consumer_scipy_PATH",
+            "control_consumer_scipy_STRUCTURAL",
+            "control_exclusion_D",
+            "control_p5_alias_old_networkx",
+            "control_p5_alias_old_reference",
+            "control_p5_alias_old_scipy",
+            "control_p5_networkx_both_endpoints",
+            "control_p5_networkx_equal_payload",
+            "control_p5_networkx_missing",
+            "control_p5_networkx_reverse_ties",
+            "control_p5_owned_alias_old",
+            "control_p5_reference_both_endpoints",
+            "control_p5_reference_equal_payload",
+            "control_p5_reference_reverse_ties",
+            "control_p5_scipy_both_endpoints",
+            "control_p5_scipy_equal_payload",
+            "control_p5_scipy_missing",
+            "control_p5_scipy_reverse_ties",
+            "control_p7_cross_walk",
+            "control_p7_missing_batch",
+            "control_p7_missing_end",
+            "control_p7_networkx_bypass",
+            "control_p7_networkx_ignored_perturbed",
+            "control_p7_scipy_bypass",
+            "control_p7_scipy_ignored_perturbed",
+            "control_p7_wrong_mapping",
+            "p6_networkx_both_loops",
+            "p6_networkx_depth_two",
+            "p6_networkx_diamond",
+            "p6_networkx_empty_selector",
+            "p6_networkx_incoming",
+            "p6_networkx_isolated",
+            "p6_networkx_step_cap",
+            "p6_networkx_visited_cap",
+            "p6_reference_both_loops",
+            "p6_reference_depth_two",
+            "p6_reference_diamond",
+            "p6_reference_empty_selector",
+            "p6_reference_incoming",
+            "p6_reference_isolated",
+            "p6_reference_step_cap",
+            "p6_reference_visited_cap",
+            "p6_scipy_both_loops",
+            "p6_scipy_depth_two",
+            "p6_scipy_diamond",
+            "p6_scipy_empty_selector",
+            "p6_scipy_incoming",
+            "p6_scipy_isolated",
+            "p6_scipy_step_cap",
+            "p6_scipy_visited_cap"
+        ],
+        "test_u_reapply_comparative_controls": [
+            "native_networkx_both_loops",
+            "native_networkx_depth_two",
+            "native_networkx_diamond",
+            "native_networkx_empty_selector",
+            "native_networkx_incoming",
+            "native_networkx_isolated",
+            "native_networkx_step_cap",
+            "native_networkx_visited_cap",
+            "native_reference_both_loops",
+            "native_reference_depth_two",
+            "native_reference_diamond",
+            "native_reference_empty_selector",
+            "native_reference_incoming",
+            "native_reference_isolated",
+            "native_reference_step_cap",
+            "native_reference_visited_cap",
+            "native_scipy_both_loops",
+            "native_scipy_depth_two",
+            "native_scipy_diamond",
+            "native_scipy_empty_selector",
+            "native_scipy_incoming",
+            "native_scipy_isolated",
+            "native_scipy_step_cap",
+            "native_scipy_visited_cap",
+            "trusted_alias"
+        ]
+    }
+    result = set()
+    for nodeid in selected:
+        method, _, parameter = nodeid.split("::")[-1].partition("[")
+        value = parameter.removesuffix("]")
+        if method == "test_qualified_prior_control_on_actual_variant":
+            value = value.removesuffix("-B").removesuffix("-E")
+        if value in groups.get(method, ()):
+            result.add(nodeid)
+    return result
+
+
+def s106_checked_record(case, record, backend):
+    """Validate a captured record against its canonical occurrence on the selected fixtures."""
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    token, u, v, relation, attributes, metadata, ref = record
+    if type(token) is not int or not 0 <= token < len(case.edges):
+        raise ValueError("token")
+    source, target, kind, variant = case.edges[token]
+    expected = (source, target, kind, {"variant": variant}, {})
+    if not projection_equal((u, v, relation, attributes, metadata), expected):
+        raise ValueError("payload")
+    if backend == "networkx":
+        key = sum(e[:2] == (source, target) for e in case.edges[:token])
+        reference = (source, target, key)
+    elif backend == "scipy":
+        reference = ("scipy", case.vertices.index(source), case.vertices.index(target), token)
+    else:
+        raise ValueError("backend")
+    if not projection_equal(ref, reference):
+        raise ValueError("reference")
+    return token
+
+
+def s106_controls():
+    from types import SimpleNamespace
+    case = SimpleNamespace(vertices=("a","b"),edges=(("a","b","R",0),("a","b","R",1)))
+    for backend,ref in (("networkx",("a","b",1)),("scipy",("scipy",0,1,1))):
+        good = (1,"a","b","R",{"variant":1},{},ref)
+        assert s106_checked_record(case,good,backend) == 1
+        for reason,bad in (("token",(True,*good[1:])),("token",(-1,*good[1:])),
+                           ("payload",(*good[:4],{"variant":True},{},ref)),
+                           ("reference",(*good[:-1],(*ref[:-1],True))),
+                           ("reference",(*good[:-1],(*ref[:-1],0)))):
+            with pytest.raises(ValueError,match="^"+reason+"$"):
+                s106_checked_record(case,bad,backend)
+        assert s106_checked_record(case,good,backend) == 1
 
 
 def s103a_reuse_controls(rows, record):

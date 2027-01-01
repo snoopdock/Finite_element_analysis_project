@@ -944,3 +944,13 @@ Sites 189–194, 196–198 and 338–339 account for 4,644 gaps across 208 IDs. 
 The 274 successor procedures entered registered methods 2,497 times in 268 IDs. The registered adapter candidate method ran 215 times in 66 IDs. Its historical A counterpart ran 48 times in 27 IDs. Closure construction alone cannot establish dispatch. The probe verified ten bindings after each procedure and checked exception cleanup in B, E, P, U and the current historical A comparison.
 
 Together S1.104 and S1.105 classify 13,444 disjoint occurrences. The remaining 23,198 lie outside these two reviews. All 36,642 retain zero transfer credit. Preserve all 336 original failures. Require separate evidence for changed backend behavior and individual receiver routes. No production changes. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.106 — Occurrence, payload, backend reference and result binding
+
+[Ledger and qualification evidence](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_106/) · Summary SHA-256 c2a1f038c2496798dbc92cc69201f2fc2652000f6fd0b5cc93a09f0210c41fa6
+
+Sites 72–91 contribute 5,278 gaps across 162 IDs. Preserve the 34 direct links and 17 historical E references at site 91 separately. The historical expressions rejected 15,141 ordinary changes but accepted 1,923 Boolean replacements of payload variants or reference integers. A strict occurrence token does not guarantee type-sensitive payload or reference binding.
+
+The 274 current procedures include 101 matching ordered sequences and 25 with two historical sequences for one current sequence. Another 148 have no selected visits. Keep the 62 historical E IDs separate. The test-only checker compares records against canonical fixture positions with projection_equal. It preserves original outcomes and does not modify production or legacy observers.
+
+S1.104–106 classify 18,722 disjoint gaps. Another 17,920 are outside these reviews. All 36,642 remain unmatched for credit. Preserve all 336 failures. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
