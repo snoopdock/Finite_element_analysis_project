@@ -40,6 +40,7 @@ def signature(site,x):
 
 def evaluate(site,local,env,expr):
     from test_f2b6_cumulative_extraction_gate import s108_checked_signature as checked
+    clean=signature(site,local)
     trials=[]
     def test(label=None,accept=False,**changes):
         x={**local,**changes}
