@@ -1,0 +1,45 @@
+{
+  "authority": "HOLD",
+  "body": {
+    "191 different": 744,
+    "338 different": 504,
+    "338 same": 336
+  },
+  "credit": 0,
+  "decision": "BLOCKED",
+  "ids": 208,
+  "ids105.csv": "a2fd4b598ac63c2fef5c4ee02af6440410ae163c4b1846aa8bf3c7443a4e2622",
+  "isolated_rejections": 5512,
+  "live": {
+    "adapter_entries": [
+      66,
+      215
+    ],
+    "historical_A_entries": [
+      27,
+      48
+    ],
+    "registered": [
+      268,
+      2497
+    ]
+  },
+  "occurrences105.csv": "2d331307c616ffc79883aca1962ce0660542f7d2f804b99d92db2e2ea03812a9",
+  "outside_review": 23198,
+  "probe": "ba19fad3b8fe392ec7df6fa6333e34b00fc6c5937ef48616dfe7a1b888ad8473",
+  "reviewed": 4644,
+  "sites": {
+    "189": 124,
+    "190": 124,
+    "191": 744,
+    "192": 744,
+    "193": 124,
+    "194": 372,
+    "196": 472,
+    "197": 472,
+    "198": 124,
+    "338": 840,
+    "339": 504
+  },
+  "wrappers_open": 336
+}

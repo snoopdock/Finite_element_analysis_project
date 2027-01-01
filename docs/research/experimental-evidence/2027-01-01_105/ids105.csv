@@ -1,0 +1,337 @@
+nodeid,gaps,frozen_cells,live_route,registered,adapter_entries,historical_A_entries,frozen_calls,credit
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-B],21,1,1,1,0,0,"{""B"": 1}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_invalid-E],21,1,0,0,0,0,"{""E"": 1}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-B],21,1,1,3,0,0,"{""B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-no-parity-E],21,1,0,0,0,0,"{""E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-B],21,1,1,8,0,0,"{""B"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_one-shot-parity-E],21,1,0,0,0,0,"{""E"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-B],21,1,1,8,0,0,"{""B"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_networkx_reiterable-E],21,1,0,0,0,0,"{""E"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-B],21,1,1,3,0,0,"{""B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_invalid-E],21,1,0,0,0,0,"{""E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-B],21,1,1,9,2,0,"{""B"": 9, ""cell B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-no-parity-E],21,1,0,0,0,0,"{""E"": 9, ""cell E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-B],21,1,1,12,2,0,"{""B"": 12, ""cell B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_one-shot-parity-E],21,1,0,0,0,0,"{""E"": 12, ""cell E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-B],21,1,1,14,2,0,"{""B"": 14, ""cell B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[admission_scipy_reiterable-E],21,1,0,0,0,0,"{""E"": 14, ""cell E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-B],21,1,1,10,0,0,"{""B"": 10, ""registered"": 5}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_DEPENDENCY-E],21,1,0,0,0,0,"{""E"": 10, ""registered"": 5}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-B],21,1,1,24,0,0,"{""B"": 24, ""registered"": 12}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_IMPACT-E],21,1,0,0,0,0,"{""E"": 24, ""registered"": 12}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-B],21,1,1,14,0,0,"{""B"": 14, ""registered"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_PATH-E],21,1,0,0,0,0,"{""E"": 14, ""registered"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-B],21,1,1,10,0,0,"{""B"": 10, ""registered"": 5}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_networkx_STRUCTURAL-E],21,1,0,0,0,0,"{""E"": 10, ""registered"": 5}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-B],21,1,1,6,0,0,"{""B"": 6, ""registered"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_DEPENDENCY-E],21,1,0,0,0,0,"{""E"": 6, ""registered"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-B],21,1,1,14,0,0,"{""B"": 14, ""registered"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_IMPACT-E],21,1,0,0,0,0,"{""E"": 14, ""registered"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-B],21,1,1,8,0,0,"{""B"": 8, ""registered"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_PATH-E],21,1,0,0,0,0,"{""E"": 8, ""registered"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-B],21,1,1,6,0,0,"{""B"": 6, ""registered"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_reference_STRUCTURAL-E],21,1,0,0,0,0,"{""E"": 6, ""registered"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-B],21,1,1,16,2,1,"{""B"": 16, ""cell B"": 2, ""cell registered"": 1, ""registered"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_DEPENDENCY-E],21,1,0,0,0,0,"{""E"": 16, ""cell E"": 2, ""cell registered"": 1, ""registered"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-B],21,1,1,34,6,3,"{""B"": 34, ""cell B"": 6, ""cell registered"": 3, ""registered"": 17}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_IMPACT-E],21,1,0,0,0,0,"{""E"": 34, ""cell E"": 6, ""cell registered"": 3, ""registered"": 17}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-B],21,1,1,20,4,2,"{""B"": 20, ""cell B"": 4, ""cell registered"": 2, ""registered"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_PATH-E],21,1,0,0,0,0,"{""E"": 20, ""cell E"": 4, ""cell registered"": 2, ""registered"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-B],21,1,1,16,2,1,"{""B"": 16, ""cell B"": 2, ""cell registered"": 1, ""registered"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[consumer_scipy_STRUCTURAL-E],21,1,0,0,0,0,"{""E"": 16, ""cell E"": 2, ""cell registered"": 1, ""registered"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-B],21,1,1,3,0,0,"{""B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_False-E],21,1,0,0,0,0,"{""E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-B],21,1,1,3,0,0,"{""B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[context_True-E],21,1,0,0,0,0,"{""E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-B],21,1,1,10,0,0,"{""B"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_1-E],21,1,0,0,0,0,"{""E"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-B],21,1,1,16,0,0,"{""B"": 16}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_C_None-E],21,1,0,0,0,0,"{""E"": 16}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-B],21,1,1,14,0,0,"{""B"": 14}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[exclusion_D-E],21,1,0,0,0,0,"{""E"": 14}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-B],21,1,1,3,0,0,"{""B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[legacy_pickle-E],21,1,0,0,0,0,"{""E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-B],21,1,1,14,0,0,"{""B"": 14}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_networkx-E],21,1,0,0,0,0,"{""E"": 14}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-B],21,1,1,8,0,0,"{""B"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_reference-E],21,1,0,0,0,0,"{""E"": 8}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-B],21,1,1,20,4,0,"{""B"": 20, ""cell B"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_alias_old_scipy-E],21,1,0,0,0,0,"{""E"": 20, ""cell E"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-B],21,1,1,7,0,0,"{""B"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_both_endpoints-E],21,1,0,0,0,0,"{""E"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-B],21,1,1,2,0,0,"{""B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_duplicate-E],21,1,0,0,0,0,"{""E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-B],21,1,1,7,0,0,"{""B"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_equal_payload-E],21,1,0,0,0,0,"{""E"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_missing-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-B],21,1,1,18,0,0,"{""B"": 18}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_networkx_reverse_ties-E],21,1,0,0,0,0,"{""E"": 18}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-B],21,1,1,7,0,0,"{""B"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_networkx-E],21,1,0,0,0,0,"{""E"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-B],21,1,1,9,3,0,"{""B"": 9, ""cell B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_one_shot_scipy-E],21,1,0,0,0,0,"{""E"": 9, ""cell E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-B],21,1,1,4,0,0,"{""B"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_owned_alias_old-E],21,1,0,0,0,0,"{""E"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-B],21,1,1,4,0,0,"{""B"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_both_endpoints-E],21,1,0,0,0,0,"{""E"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-B],21,1,1,4,0,0,"{""B"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_equal_payload-E],21,1,0,0,0,0,"{""E"": 4}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-B],21,1,1,10,0,0,"{""B"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_reference_reverse_ties-E],21,1,0,0,0,0,"{""E"": 10}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-B],21,1,1,10,2,0,"{""B"": 10, ""cell B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_both_endpoints-E],21,1,0,0,0,0,"{""E"": 10, ""cell E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-B],21,1,1,4,1,0,"{""B"": 4, ""cell B"": 1}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_duplicate-E],21,1,0,0,0,0,"{""E"": 4, ""cell E"": 1}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-B],21,1,1,10,2,0,"{""B"": 10, ""cell B"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_equal_payload-E],21,1,0,0,0,0,"{""E"": 10, ""cell E"": 2}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-B],21,1,1,11,3,0,"{""B"": 11, ""cell B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_missing-E],21,1,0,0,0,0,"{""E"": 11, ""cell E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-B],21,1,1,24,6,0,"{""B"": 24, ""cell B"": 6}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p5_scipy_reverse_ties-E],21,1,0,0,0,0,"{""E"": 24, ""cell E"": 6}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_cross_walk-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_batch-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_missing_end-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-B],21,1,1,21,0,0,"{""B"": 21}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_bypass-E],21,1,0,0,0,0,"{""E"": 21}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-B],21,1,1,21,0,0,"{""B"": 21}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_networkx_ignored_perturbed-E],21,1,0,0,0,0,"{""E"": 21}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-B],21,1,1,26,3,0,"{""B"": 26, ""cell B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_bypass-E],21,1,0,0,0,0,"{""E"": 26, ""cell E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-B],21,1,1,26,3,0,"{""B"": 26, ""cell B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_scipy_ignored_perturbed-E],21,1,0,0,0,0,"{""E"": 26, ""cell E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p7_wrong_mapping-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-B],21,1,1,12,0,0,"{""B"": 12}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_networkx-E],21,1,0,0,0,0,"{""E"": 12}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-B],21,1,1,9,0,0,"{""B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_reference-E],21,1,0,0,0,0,"{""E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-B],21,1,1,18,3,0,"{""B"": 18, ""cell B"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_effect_scipy-E],21,1,0,0,0,0,"{""E"": 18, ""cell E"": 3}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-B],21,1,1,27,0,0,"{""B"": 27}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_networkx-E],21,1,0,0,0,0,"{""E"": 27}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-B],21,1,1,15,0,0,"{""B"": 15}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_reference-E],21,1,0,0,0,0,"{""E"": 15}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-B],21,1,1,34,9,0,"{""B"": 34, ""cell B"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_final_scipy-E],21,1,0,0,0,0,"{""E"": 34, ""cell E"": 9}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-B],21,1,1,6,0,0,"{""B"": 6}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_publication-E],21,1,0,0,0,0,"{""E"": 6}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-B],21,1,1,20,0,0,"{""B"": 20}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_networkx-E],21,1,0,0,0,0,"{""E"": 20}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-B],21,1,1,26,7,0,"{""B"": 26, ""cell B"": 7}",0
+tests/structural_organization/test_f2k5d_comparative_feasibility.py::test_qualified_prior_control_on_actual_variant[p8_retrieval_scipy-E],21,1,0,0,0,0,"{""E"": 26, ""cell E"": 7}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_adjacency],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_selector_exception_identity],0,1,1,2,0,0,"{""registered"": 2}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[admission_fault_visited],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_networkx],0,1,1,7,0,0,"{""historical-A"": 7, ""registered"": 7}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference],0,1,1,4,0,0,"{""historical-A"": 4, ""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_reference_owned],0,1,1,4,0,0,"{""historical-A"": 4, ""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_scipy],0,1,1,10,2,2,"{""cell historical-A"": 2, ""cell registered"": 2, ""historical-A"": 10, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[alias_swap],0,1,1,4,0,0,"{""historical-A"": 4, ""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_invalid],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-no-parity],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_one-shot-parity],0,1,1,8,0,0,"{""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_networkx_reiterable],0,1,1,8,0,0,"{""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_invalid],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-no-parity],0,1,1,9,2,0,"{""cell registered"": 2, ""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_one-shot-parity],0,1,1,12,2,0,"{""cell registered"": 2, ""registered"": 12}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_admission_scipy_reiterable],0,1,1,14,2,0,"{""cell registered"": 2, ""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_DEPENDENCY],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_IMPACT],0,1,1,24,0,0,"{""historical-A"": 12, ""registered"": 24}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_PATH],0,1,1,14,0,0,"{""historical-A"": 7, ""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_networkx_STRUCTURAL],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_DEPENDENCY],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_IMPACT],0,1,1,14,0,0,"{""historical-A"": 7, ""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_PATH],0,1,1,8,0,0,"{""historical-A"": 4, ""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_reference_STRUCTURAL],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_DEPENDENCY],0,1,1,16,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 16}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_IMPACT],0,1,1,34,6,3,"{""cell historical-A"": 3, ""cell registered"": 6, ""historical-A"": 17, ""registered"": 34}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_PATH],0,1,1,20,4,2,"{""cell historical-A"": 2, ""cell registered"": 4, ""historical-A"": 10, ""registered"": 20}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_consumer_scipy_STRUCTURAL],0,1,1,16,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 16}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_False],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_context_True],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_1],0,1,1,10,0,0,"{""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_C_None],0,1,1,16,0,0,"{""registered"": 16}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_exclusion_D],0,1,1,14,0,0,"{""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_legacy_pickle],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_networkx],0,1,1,14,0,0,"{""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_reference],0,1,1,8,0,0,"{""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_alias_old_scipy],0,1,1,20,4,0,"{""cell registered"": 4, ""registered"": 20}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_both_endpoints],0,1,1,7,0,0,"{""registered"": 7}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_duplicate],0,1,1,2,0,0,"{""registered"": 2}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_equal_payload],0,1,1,7,0,0,"{""registered"": 7}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_missing],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_networkx_reverse_ties],0,1,1,18,0,0,"{""registered"": 18}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_networkx],0,1,1,7,0,0,"{""registered"": 7}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_one_shot_scipy],0,1,1,9,3,0,"{""cell registered"": 3, ""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_owned_alias_old],0,1,1,4,0,0,"{""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_both_endpoints],0,1,1,4,0,0,"{""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_equal_payload],0,1,1,4,0,0,"{""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_reference_reverse_ties],0,1,1,10,0,0,"{""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_both_endpoints],0,1,1,10,2,0,"{""cell registered"": 2, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_duplicate],0,1,1,4,1,0,"{""cell registered"": 1, ""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_equal_payload],0,1,1,10,2,0,"{""cell registered"": 2, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_missing],0,1,1,11,3,0,"{""cell registered"": 3, ""registered"": 11}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p5_scipy_reverse_ties],0,1,1,24,6,0,"{""cell registered"": 6, ""registered"": 24}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_cross_walk],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_batch],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_missing_end],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_bypass],0,1,1,21,0,0,"{""registered"": 21}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_networkx_ignored_perturbed],0,1,1,21,0,0,"{""registered"": 21}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_bypass],0,1,1,26,3,0,"{""cell registered"": 3, ""registered"": 26}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_scipy_ignored_perturbed],0,1,1,26,3,0,"{""cell registered"": 3, ""registered"": 26}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p7_wrong_mapping],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_networkx],0,1,1,12,0,0,"{""registered"": 12}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_reference],0,1,1,9,0,0,"{""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_effect_scipy],0,1,1,18,3,0,"{""cell registered"": 3, ""registered"": 18}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_networkx],0,1,1,27,0,0,"{""registered"": 27}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_reference],0,1,1,15,0,0,"{""registered"": 15}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_final_scipy],0,1,1,34,9,0,"{""cell registered"": 9, ""registered"": 34}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_publication],0,1,1,6,0,0,"{""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_networkx],0,1,1,20,0,0,"{""registered"": 20}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[control_p8_retrieval_scipy],0,1,1,26,7,0,"{""cell registered"": 7, ""registered"": 26}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-false],0,1,1,2,0,0,"{""registered"": 2}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_bool-true],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_fractional],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[depth_nan],0,1,1,6,0,0,"{""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[legacy_plain],0,1,1,4,0,0,"{""historical-A"": 4, ""registered"": 4}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_collapse_parallel],0,1,1,12,0,0,"{""B-collapse_parallel"": 3, ""historical-A"": 5, ""registered"": 12}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_duplicate_both_loop],0,1,1,10,0,0,"{""B-duplicate_both_loop"": 2, ""historical-A"": 4, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_false_exact_cap],0,1,1,12,0,0,"{""historical-A"": 4, ""registered"": 12}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_fifo_to_lifo],0,1,1,21,0,0,"{""historical-A"": 7, ""registered"": 21}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_mark_on_pop],0,1,1,19,0,0,"{""historical-A"": 6, ""registered"": 19}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_reverse_direction],0,1,1,13,0,0,"{""B-reverse_direction"": 1, ""historical-A"": 5, ""registered"": 13}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_step_off_by_one],0,1,1,9,0,0,"{""historical-A"": 3, ""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[mutation_visited_before_exam],0,1,1,9,0,0,"{""historical-A"": 3, ""registered"": 9}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_both_loops],0,1,1,14,0,0,"{""historical-A"": 7, ""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_depth_two],0,1,1,18,0,0,"{""historical-A"": 9, ""registered"": 18}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_diamond],0,1,1,22,0,0,"{""historical-A"": 11, ""registered"": 22}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_empty_selector],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_incoming],0,1,1,14,0,0,"{""historical-A"": 7, ""registered"": 14}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_isolated],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_step_cap],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_networkx_visited_cap],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_both_loops],0,1,1,8,0,0,"{""historical-A"": 4, ""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_depth_two],0,1,1,10,0,0,"{""historical-A"": 5, ""registered"": 10}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_diamond],0,1,1,12,0,0,"{""historical-A"": 6, ""registered"": 12}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_empty_selector],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_incoming],0,1,1,8,0,0,"{""historical-A"": 4, ""registered"": 8}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_isolated],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_step_cap],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_reference_visited_cap],0,1,1,6,0,0,"{""historical-A"": 3, ""registered"": 6}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_both_loops],0,1,1,19,4,2,"{""cell historical-A"": 2, ""cell registered"": 4, ""historical-A"": 10, ""registered"": 19}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_depth_two],0,1,1,23,6,3,"{""cell historical-A"": 3, ""cell registered"": 6, ""historical-A"": 12, ""registered"": 23}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_diamond],0,1,1,27,8,4,"{""cell historical-A"": 4, ""cell registered"": 8, ""historical-A"": 14, ""registered"": 27}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_empty_selector],0,1,1,15,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 15}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_incoming],0,1,1,19,4,2,"{""cell historical-A"": 2, ""cell registered"": 4, ""historical-A"": 10, ""registered"": 19}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_isolated],0,1,1,15,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 15}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_step_cap],0,1,1,15,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 15}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[p6_scipy_visited_cap],0,1,1,15,2,1,"{""cell historical-A"": 1, ""cell registered"": 2, ""historical-A"": 8, ""registered"": 15}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_adjacency],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_depth],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_direction],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_iterable],0,1,1,2,0,0,"{""registered"": 2}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_membership],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_steps],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[precedence_visited],0,1,1,1,0,0,"{""registered"": 1}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_DEPENDENCY],0,1,1,5,0,0,"{""historical-A"": 9, ""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[replay_PATH],0,1,1,5,0,0,"{""historical-A"": 10, ""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_all_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_bare-string_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_changing-label_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_empty_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_first-blank_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_iterator-failure_1],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_numeric-label_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_0],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_one-shot_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-blank_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_second-conversion-failure_1],0,1,1,3,0,0,"{""registered"": 3}",0
+tests/structural_organization/test_f2k6_production_traversal.py::test_actual_focused_control[selector_whitespace-duplicates_1],0,1,1,5,0,0,"{""registered"": 5}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[adjacency_append],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[association_storage],22,3,1,0,0,0,{},0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_2],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[cap_3],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_append_sort],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_base_reverse],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_clear],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_del_slice],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_delitem],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_extend],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_iadd],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_imul],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_insert],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_pop],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_remove],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_reverse],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_setitem],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_slice_assign],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[container_sort],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[exact_list],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[forced_fallback],22,3,1,13,4,0,"{""6b2-paired"": 12, ""6b2d2a-U"": 12, ""cell 6b2-paired"": 4, ""cell 6b2d2a-U"": 4, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_both_loops],22,3,1,16,4,0,"{""6b2-paired"": 13, ""6b2d2a-U"": 13, ""cell 6b2-paired"": 4, ""cell 6b2d2a-U"": 4, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_depth_two],22,3,1,19,6,0,"{""6b2-paired"": 16, ""6b2d2a-U"": 16, ""cell 6b2-paired"": 6, ""cell 6b2d2a-U"": 6, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_diamond],22,3,1,22,8,0,"{""6b2-paired"": 19, ""6b2d2a-U"": 19, ""cell 6b2-paired"": 8, ""cell 6b2d2a-U"": 8, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_empty_selector],22,3,1,13,2,0,"{""6b2-paired"": 10, ""6b2d2a-U"": 10, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_incoming],22,3,1,16,4,0,"{""6b2-paired"": 13, ""6b2d2a-U"": 13, ""cell 6b2-paired"": 4, ""cell 6b2d2a-U"": 4, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_isolated],22,3,1,13,2,0,"{""6b2-paired"": 10, ""6b2d2a-U"": 10, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_step_cap],22,3,1,13,2,0,"{""6b2-paired"": 10, ""6b2d2a-U"": 10, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[igraph_visited_cap],22,3,1,13,2,0,"{""6b2-paired"": 10, ""6b2d2a-U"": 10, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""registered"": 6}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[legacy_alias_reverse],26,5,1,4,0,0,"{""6b2-legacy"": 3, ""6b2d2a-U"": 3, ""historical-A"": 8, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_igraph],26,5,1,5,1,1,"{""6b2-legacy"": 4, ""6b2d2a-U"": 4, ""cell 6b2-legacy"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 10, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_networkx],26,5,1,2,0,0,"{""6b2-legacy"": 1, ""6b2d2a-U"": 1, ""historical-A"": 4, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_legacy_scipy],26,5,1,5,1,1,"{""6b2-legacy"": 4, ""6b2d2a-U"": 4, ""cell 6b2-legacy"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 10, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_both_loops],26,5,1,7,0,0,"{""6b2-paired"": 5, ""6b2d2a-U"": 5, ""historical-A"": 14, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_depth_two],26,5,1,9,0,0,"{""6b2-paired"": 7, ""6b2d2a-U"": 7, ""historical-A"": 18, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_diamond],26,5,1,11,0,0,"{""6b2-paired"": 9, ""6b2d2a-U"": 9, ""historical-A"": 22, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_empty_selector],26,5,1,5,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 10, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_incoming],26,5,1,7,0,0,"{""6b2-paired"": 5, ""6b2d2a-U"": 5, ""historical-A"": 14, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_isolated],26,5,1,5,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 10, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_step_cap],26,5,1,5,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 10, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_networkx_visited_cap],26,5,1,5,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 10, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_both_loops],26,5,1,4,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 8, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_depth_two],26,5,1,5,0,0,"{""6b2-paired"": 4, ""6b2d2a-U"": 4, ""historical-A"": 10, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_diamond],26,5,1,6,0,0,"{""6b2-paired"": 5, ""6b2d2a-U"": 5, ""historical-A"": 12, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_empty_selector],26,5,1,3,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_incoming],26,5,1,4,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""historical-A"": 8, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_isolated],26,5,1,3,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_step_cap],26,5,1,3,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_reference_visited_cap],26,5,1,3,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_both_loops],26,5,1,10,2,2,"{""6b2-paired"": 8, ""6b2d2a-U"": 8, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""cell historical-A"": 4, ""historical-A"": 20, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_depth_two],26,5,1,12,3,3,"{""6b2-paired"": 10, ""6b2d2a-U"": 10, ""cell 6b2-paired"": 3, ""cell 6b2d2a-U"": 3, ""cell historical-A"": 6, ""historical-A"": 24, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_diamond],26,5,1,14,4,4,"{""6b2-paired"": 12, ""6b2d2a-U"": 12, ""cell 6b2-paired"": 4, ""cell 6b2d2a-U"": 4, ""cell historical-A"": 8, ""historical-A"": 28, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_empty_selector],26,5,1,8,1,1,"{""6b2-paired"": 6, ""6b2d2a-U"": 6, ""cell 6b2-paired"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 16, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_incoming],26,5,1,10,2,2,"{""6b2-paired"": 8, ""6b2d2a-U"": 8, ""cell 6b2-paired"": 2, ""cell 6b2d2a-U"": 2, ""cell historical-A"": 4, ""historical-A"": 20, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_isolated],26,5,1,8,1,1,"{""6b2-paired"": 6, ""6b2d2a-U"": 6, ""cell 6b2-paired"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 16, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_step_cap],26,5,1,8,1,1,"{""6b2-paired"": 6, ""6b2d2a-U"": 6, ""cell 6b2-paired"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 16, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[native_scipy_visited_cap],26,5,1,8,1,1,"{""6b2-paired"": 6, ""6b2d2a-U"": 6, ""cell 6b2-paired"": 1, ""cell 6b2d2a-U"": 1, ""cell historical-A"": 2, ""historical-A"": 16, ""registered"": 4}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_append_sort],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_base_reverse],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_clear],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_del_slice],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_delitem],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_extend],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_iadd],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_imul],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_insert],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_pop],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_remove],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_reverse],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_setitem],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_slice_assign],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[override_sort],26,5,1,3,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2, ""historical-A"": 6, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_fault],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[sort_visibility],22,3,1,2,0,0,"{""6b2-legacy"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_alias],22,3,1,4,0,0,"{""6b2-paired"": 3, ""6b2d2a-U"": 3, ""registered"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_bypass],22,3,1,2,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[trusted_growth],22,3,1,2,0,0,"{""6b2-paired"": 2, ""6b2d2a-U"": 2}",0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_copy],22,3,1,0,0,0,{},0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_iterator],22,3,1,0,0,0,{},0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_list],22,3,1,0,0,0,{},0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_slice],22,3,1,0,0,0,{},0
+tests/structural_organization/test_f2k6b2d2a_unified_producer.py::test_u_reapply_comparative_controls[untagged_tuple],22,3,1,0,0,0,{},0

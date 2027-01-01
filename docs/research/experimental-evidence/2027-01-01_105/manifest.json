@@ -1,0 +1,38 @@
+[
+  {
+    "group": "observations",
+    "run": 53093268551,
+    "artifact": 18382608028,
+    "name": "s1105-observations-53093268551-1",
+    "bytes": 73803,
+    "sha256": "ba19fad3b8fe392ec7df6fa6333e34b00fc6c5937ef48616dfe7a1b888ad8473",
+    "workflow_head": "65428bb2bfa6ab0573b07c2aa5ad399914c70d69",
+    "original_expiry": "2027-01-31T05:19:32Z",
+    "local_copies": 1,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2027-01-01_105/README.md"
+  },
+  {
+    "group": "observations",
+    "run": 53093896297,
+    "artifact": 18383039139,
+    "name": "s1105-replay-53093896297-1",
+    "bytes": 15938,
+    "sha256": "682588dd8f76e0090e1391dd1f552d116068d5981d73b1bd6bd2caffff272875",
+    "workflow_head": "5bfae30675fe2add7b557d9c73e59b224ebb5648",
+    "original_expiry": "2027-01-31T05:22:40Z",
+    "local_copies": 0,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2027-01-01_105/README.md"
+  },
+  {
+    "group": "validation",
+    "run": 53093896297,
+    "artifact": 18382789638,
+    "name": "manual-validation-evidence-53093896297-1",
+    "bytes": 13044168,
+    "sha256": "2e30fff3d15cfc719f16e6ae9bbf7849e670fc92a70a470e4378d173b0ac6498",
+    "workflow_head": "5bfae30675fe2add7b557d9c73e59b224ebb5648",
+    "original_expiry": "2027-01-31T05:40:06Z",
+    "local_copies": 0,
+    "review": "https://github.com/snoopdock/Finite_element_analysis_project/blob/main/docs/research/experimental-evidence/2027-01-01_105/README.md"
+  }
+]

@@ -1,5 +1,7 @@
 # Research evidence on main
 
+[S1.105 method and closure qualification](2027-01-01_105/README.md) · [Dispatch and restoration](2027-01-01_105/ids105.csv) · [4,644 occurrences](2027-01-01_105/occurrences105.csv)
+
 [S1.104 source and compiled-method identity](2026-12-31_104/README.md) · [Per-ID comparison](2026-12-31_104/ids104.csv) · [8,800 occurrences](2026-12-31_104/occurrences104.csv)
 
 [S1.103 checked successor controls](2026-12-31_103/README.md) · [Remaining assertion sites](2026-12-31_103/gaps.csv)
