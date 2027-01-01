@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S111_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "c15fb10fc8bdb488818e6e6c1ab038f1d151bccd",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "afe2289c6eede2d2dd75a4c3b8c6bc6c714f7cb9",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "44f9d8180932e20017c0a3c4ac7a0f9cad9d78e7",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "5d1e147787400c29e27e0caa682b24ef4d02cbe0"
+}
+S111_TAIL = "\n## S1.111 — Source identity, mutation isolation and failure diagnostics\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_111/) · Summary SHA-256 1f8ce6bf5f9713dacb680cb03c7cb0f221fd6079a6ce07b557ea18f6728aeb80\n\nAE-46 remains in S1. P8 and P9 closed within scope, P10 completed its bounded investigation and GCE closed its assessment. The broader P7 exit remains unproven. C09 integrated acceptance is blocked. OI-12 checks whether the current procedures preserve the historical obligations before any change in credit. S2–S6 remain the roadmap for canonical paths, a consolidation trial, justified decomposition, boundary consolidation and legacy retirement.\n\nSites 130–137 add 61 gaps across nine IDs. There are 36 matching visits at the original sites, three relocated mutation diagnostics, two source snapshot substitutions and 20 historical E visits. The substitutions do not execute the old source assertion. The test helper checks the pinned four-edit sequence, isolated walk method, residual syntax tree, compiled method and diagnostic origins. No production changes.\n\nS1.104–111 classify 20,283 disjoint gaps, leaving 16,359 outside review. All 36,642 gaps retain zero credit and all 336 historical wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode("utf-8")
+S111_TREE = "88f472d4c6dfa87092eca0c178de4406c8d01f14"
+
+
+def s111_predecessor_rows(rows):
+    restored = restore_rows(rows, S111_ORIGINALS, set())
+    assert git_tree(restored) == S111_TREE
+    return restored
+
+
 S110_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "b01f6e44c216a7390b356f1a4760aeb4f1e82107",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2d4d018302918ea7e7ef6e25304d89b7b1a755ee",
@@ -3886,6 +3902,7 @@ S110_TREE = "2b1bd7346dbf543aeccf8f44a0e6513d104f57f0"
 
 
 def s110_predecessor_rows(rows):
+    rows = s111_predecessor_rows(rows)
     restored = restore_rows(rows, S110_ORIGINALS, set())
     assert git_tree(restored) == S110_TREE
     return restored
@@ -4171,7 +4188,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109", "S110"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108", "S109", "S110", "S111"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4210,6 +4227,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S111_TAIL)
+    raw = raw[:-len(S111_TAIL)]
+    assert blob_id(raw) == S111_ORIGINALS[path]
     assert raw.endswith(S110_TAIL)
     raw = raw[:-len(S110_TAIL)]
     assert blob_id(raw) == S110_ORIGINALS[path]
@@ -19224,6 +19244,16 @@ def s87_review(rows, record):
     scope110 = s110_scope(selected)
     assert len(scope110) == 6 and len(scope110 & alternate) == 2
     assert c09_1_digest(scope110) == "316f5f6790628c75d123026c9f91a50ff1996c211ee816d7ae8f639bfb485cf8"
+    s111_controls()
+    scope111 = s111_scope(selected)
+    assert len(scope111) == 9 and len(scope111 & alternate) == 2
+    assert c09_1_digest(scope111) == "87d85caacbe2a1f2cf28e738d4cd76c79e44285e92f65455e34c1a9502e35ce3"
+    mutation111 = "tests/structural_organization/test_f2k5c_mutation_and_exclusion.py"
+    assert tracked[mutation111] == blob_id((ROOT/mutation111).read_bytes()) == "863b41b08397dadd145119a8f45e5e07f4f091d1"
+    record("s111_review",json.dumps(dict(predecessor=S111_TREE,inventory=c09_1_digest(scope111),
+        summary_sha256="1f8ce6bf5f9713dacb680cb03c7cb0f221fd6079a6ce07b557ea18f6728aeb80",
+        sites=list(range(130,138)),ids=len(scope111),historical_E=len(scope111 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s110_review",json.dumps(dict(predecessor=S110_TREE,inventory=c09_1_digest(scope110),
         summary_sha256="8e835670264462ca4fb5a2b77f03004f165797a6d7ad5bfba1c07eb07eb8bd0c",
         sites=list(range(123,130)),ids=len(scope110),historical_E=len(scope110 & alternate),
@@ -19329,6 +19359,86 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s111_scope(selected):
+    names = {f"test_qualified_prior_control_on_actual_variant[exclusion_C_{bound}-{variant}]"
+             for bound in (1,None) for variant in ("B","E")}
+    names.update(f"test_actual_focused_control[control_exclusion_C_{bound}]" for bound in (1,None))
+    names.update(f"test_actual_focused_control[mutation_{name}]" for name in
+                 ("fifo_to_lifo","mark_on_pop","reverse_direction"))
+    return {k for k in selected if k.split("::")[-1] in names}
+
+
+# CPython 3.11 signatures for the frozen test-only mutation fixtures.
+S111_EXPECTED = {('130', 'late_projection', 0): ('76b32561681fbc2d65ede06e3d9a3fab984bda7c',
+                                 '76b32561681fbc2d65ede06e3d9a3fab984bda7c'),
+ ('131', 'late_projection', 0): (0,
+                                 '29f0e072c0475b9379c73ab9e8dc235309ff2e17702fd99b972dc4e5ac70a801',
+                                 '273f0439179e7b669c36514ba61f4b8304b20cf063f34432f8153ea5fd452dea',
+                                 '419b1ccd6a8a97f1e756082c0999530fb4e16f3bff04be9de802887373eb1e5a',
+                                 1,
+                                 236),
+ ('131', 'late_projection', 1): (1,
+                                 '4c44817d8a07e365257fccfca6d26d681fc3a4d8484ec3ac6971279da07f2529',
+                                 'f2a250b50461e1a4b68b6b7369988e504ee8f9a07d75d6b57324e6256f7a7b7b',
+                                 '41cd741d06fcb5e637c395494fdde17e743bc213c7b7d4429805441c3d12611d',
+                                 1,
+                                 261),
+ ('131', 'late_projection', 2): (2,
+                                 '81c239de945df0b108a10d31a4aa5aa8f2b03b6da60f3df6ae25fd35d86aade9',
+                                 '79efd4fc1c5f1fa7ec6436c59287a03208279aad924a5c3d4db2204fdc5bafda',
+                                 'ea6b886385b28da55548077544d4fda0b36ca52e44860462a831b9cd4704e84c',
+                                 1,
+                                 270),
+ ('131', 'late_projection', 3): (3,
+                                 'a83a08fce400a977cb2fba20a37e3246c6a08999acf5e68dc72bb82f9a9d9f0c',
+                                 'c403ef85f6e376ca4c1405988779955a38847bbb96afba2e9fe99e4be49d4c20',
+                                 'b86feb96da51f2c302caa2a415558bccb9bf70c5dcdbcba3456b8927f8a123fb',
+                                 1,
+                                 293),
+ ('132', 'late_projection', 0): ('29f0e072c0475b9379c73ab9e8dc235309ff2e17702fd99b972dc4e5ac70a801',
+                                 '5773c6a6742394c6468330931e21461b9ce21f4bcf4c21eca6ce44901ef286cf',
+                                 '51a7588e43fa158ce37c69d5095e0749ca7fb60a924f861cdc12605937e3dd14'),
+ ('133', 'late_projection', 0): ('walk',
+                                 '9be9e2ea9d34399004332d1d6989c19dce867006cad15fb4f16e2c93ab753e42',
+                                 '6358211f39ed96b025dac526f5e79c5d68dbabad58df5631cd49622315623bc5'),
+ ('134', 'late_projection', 0): ('walk',
+                                 '9be9e2ea9d34399004332d1d6989c19dce867006cad15fb4f16e2c93ab753e42',
+                                 '6358211f39ed96b025dac526f5e79c5d68dbabad58df5631cd49622315623bc5'),
+ ('135', 'late_projection', 0): ('be509d91fd381610add7694fefc5fe72e2b7dc536455328bb09350f74e02996d',
+                                 'be509d91fd381610add7694fefc5fe72e2b7dc536455328bb09350f74e02996d'),
+ ('136', 'late_projection', 0): ('<f2k5c:late_projection>',
+                                 '<f2k5c:late_projection>',
+                                 'walk',
+                                 True,
+                                 '7b014ed27a55bd0af66943120cf7415df5b7b157d76f449134205ed3e78d8af9'),
+ ('137', 'mutation_fifo_to_lifo', 0): ('AssertionError', 'A: distance', 'check_math', 200),
+ ('137', 'mutation_mark_on_pop', 0): ('AssertionError', 'A: vertex domain', 'check_math', 197),
+ ('137', 'mutation_reverse_direction', 0): ('AssertionError', 'A: closure', 'check_math', 202)}
+
+
+def s111_checked_binding(site, label, observed):
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    index = observed[0] if site == "131" and observed else 0
+    expected = S111_EXPECTED.get((site,label,index))
+    if expected is None or not projection_equal(observed,expected):
+        raise ValueError(site)
+
+
+def s111_controls():
+    for (site,label,index),value in S111_EXPECTED.items():
+        s111_checked_binding(site,label,value)
+        with pytest.raises(ValueError, match="^"+site+"$"):
+            s111_checked_binding(site,label,value[:-1])
+        if site == "131":
+            with pytest.raises(ValueError, match="^131$"):
+                s111_checked_binding(site,label,((index+1)%4,*value[1:]))
+        if site == "137":
+            with pytest.raises(ValueError, match="^137$"):
+                s111_checked_binding(site,label,(value[0],"A: unrelated",*value[2:]))
+    with pytest.raises(ValueError, match="^130$"):
+        s111_checked_binding("130","late_projection",("other","other"))
 
 
 def s110_scope(selected):

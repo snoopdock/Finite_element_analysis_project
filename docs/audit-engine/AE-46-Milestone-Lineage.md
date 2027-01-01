@@ -986,3 +986,13 @@ The isolated predicates rejected 453 of 855 changes on gap visits. The test help
 Sites 123–129 contribute 27 gaps across six IDs, including two historical E IDs. Preserve 12 W and six E links at sites 126 and 129 separately. Both context fixtures log three raw records. The positive case returns occurrence IDs 0, 1 and 2 in order. The fault injection returns only 0 and 1 and triggers a parity failure. Both record one adjacency attempt and zero walk attempts. The deliberate bypass and ignored-read controls give equal traversal results despite different adapter activity.
 
 The isolated predicates rejected 72 of 204 changes on historical gap visits. The new test helper checks typed fixture observations, including raw records, returned IDs and counter values. Production and historical observers remain unchanged. Of 274 current routes, 12 match selected sequences and 262 have no selected visits. Keep 62 historical E routes separate. S1.104–110 classify 20,222 disjoint gaps, leaving 16,420 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.111 — Source identity, mutation isolation and failure diagnostics
+
+[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_111/) · Summary SHA-256 1f8ce6bf5f9713dacb680cb03c7cb0f221fd6079a6ce07b557ea18f6728aeb80
+
+AE-46 remains in S1. P8 and P9 closed within scope, P10 completed its bounded investigation and GCE closed its assessment. The broader P7 exit remains unproven. C09 integrated acceptance is blocked. OI-12 checks whether the current procedures preserve the historical obligations before any change in credit. S2–S6 remain the roadmap for canonical paths, a consolidation trial, justified decomposition, boundary consolidation and legacy retirement.
+
+Sites 130–137 add 61 gaps across nine IDs. There are 36 matching visits at the original sites, three relocated mutation diagnostics, two source snapshot substitutions and 20 historical E visits. The substitutions do not execute the old source assertion. The test helper checks the pinned four-edit sequence, isolated walk method, residual syntax tree, compiled method and diagnostic origins. No production changes.
+
+S1.104–111 classify 20,283 disjoint gaps, leaving 16,359 outside review. All 36,642 gaps retain zero credit and all 336 historical wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
