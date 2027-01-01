@@ -1,0 +1,78 @@
+name: S1.111 mapped source and diagnostic checks
+on:
+  push:
+    branches: [main]
+    paths: ['docs/research/experimental-evidence/2027-01-01_111/mapped111.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  CANDIDATE: '7bc0961fbb92ae975de4c3acca74195460813baa'
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: archive
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: measured
+          ref: '7bc0961fbb92ae975de4c3acca74195460813baa'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: e54
+          ref: '1a169dfbd543458676b499a22d96b5e1cbeccfa2'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: e46
+          ref: '0ecdc677975285aa7f032a6603ffc9ae60316fb1'
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          path: stage
+          ref: 'dd0e5499622a47278ce70c835f892ff4847c5886'
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Record dependencies and verify observer
+        run: |
+          set -euo pipefail
+          mkdir results
+          python -m pip install -r measured/requirements.txt 'jsonschema>=4.20,<5' setuptools wheel
+          python -m pip check
+          python -m pip freeze --all > results/dependencies.txt
+          python - <<'PY'
+          import hashlib,json,pathlib,os
+          p=pathlib.Path('archive/docs/research/experimental-evidence/s187')
+          pin=json.loads(pathlib.Path('measured/docs/audit-engine/AE-46-S1.87-OI12-Composite-Review.json').read_bytes())
+          assert (p/'candidate.txt').read_text().strip()==os.environ['CANDIDATE']
+          assert hashlib.sha256((p/'observe.py').read_bytes()).hexdigest()==pin['observer_sha256']
+          PY
+      - name: Trace positive and negative controls separately
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+          PYTHONHASHSEED: '17'
+        run: |
+          set -euo pipefail
+          export REVIEW_ROOT="$PWD/measured"
+          script="$PWD/archive/docs/research/experimental-evidence/2027-01-01_111/mapped111.py"
+          out="$PWD/results"
+          status=0
+          for mode in e46 e54 stage; do
+            (cd "$mode" && python "$script" "$mode" "$out/$mode.json") > "$out/$mode.log" 2>&1 || status=1
+            tail -15 "$out/$mode.log"
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s1111-mapped-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
