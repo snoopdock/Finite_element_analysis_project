@@ -30,12 +30,12 @@ def signature(site,x):
         return (len(owned.edges),owned is g,a is b,a is g.edges[0],
                 tuple((e.source_id,e.target_id,e.relation_type,e.attributes,e.metadata) for e in owned.edges))
     if site=='101':
-        return tuple((r.graph_fingerprint,tuple((s.traversed_from,s.traversed_to,s.relation_type)
+        return tuple((r.graph_fingerprint,tuple((s.traversed_from,s.traversed_to,s.relation_type,s.evidence_id,s.depth)
                                                 for s in r.hits[0].path)) for r in (x['a'],x['b']))
     r=x['outputs'][0][0] if site=='100' else x['result']
     if site=='102':
-        return r.examined_edges,tuple(s.traversed_from for s in r.steps)
-    return r.examined_edges,len(r.evidence),r==x['expected'] if site=='97' else None
+        return r.examined_edges,tuple((s.traversed_from,s.traversed_to,s.evidence_id) for s in r.steps)
+    return r.examined_edges,tuple(e.evidence_id for e in r.evidence),r==x['expected'] if site=='97' else None
 
 
 def evaluate(site,local,env,expr):
@@ -99,6 +99,7 @@ def evaluate(site,local,env,expr):
         else:
             result('empty',evidence=())
             result('duplicate',evidence=r.evidence+r.evidence)
+            result('other_evidence',site!='97',evidence=(Box(evidence_id='unrelated'),))
             if site=='97':
                 test('expected',expected=None)
     test()
