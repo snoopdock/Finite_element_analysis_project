@@ -3875,6 +3875,22 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S108_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "07c437e9d289dda10a152bc8e1448a2731c5a84d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "2d8d0ab556e1128610d93744ecb3c769101be923",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "ed2c107e24857261e9891ce30d17b6a6e8728df1",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "ee9f677aae560c4b67a1178a38a8fc445db7304b"
+}
+S108_TAIL = "\n## S1.108 — Repeated edges, ownership, path order and evidence identity\n\n[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_108/) · Summary SHA-256 028eca0800d91f049364d763dda866aaeab7ff75ef51156ee2e36f2c2c6124fc\n\nSites 96–105 contribute 72 gaps across 42 IDs, including 13 historical E IDs. Keep six existing M links at site 96 separate. The isolated assertions rejected 186 of 294 changes on gap visits. The test helper checks fixture-specific graph and edge identity, payloads, typed counts, ordered steps and evidence IDs. Reversed ties can share a fingerprint and endpoints while selecting different evidence. The reference service copies the graph and preserves the internal alias. Optional engines separate the two edge objects. Production and legacy observers remain unchanged.\n\nAcross 274 current routes, 32 have one matching sequence, three have one current sequence for two historical copies, and 239 have no selected visits. Keep all 62 historical E routes separate. S1.104–108 classify 19,913 disjoint gaps with 16,729 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode("utf-8")
+S108_TREE = "031b9fb12ecf4d118cc4f85d7d248cfe4be3d5b6"
+
+
+def s108_predecessor_rows(rows):
+    restored = restore_rows(rows, S108_ORIGINALS, set())
+    assert git_tree(restored) == S108_TREE
+    return restored
+
+
 S107_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "8820130ea5ac6ca81e95b1038993fa656af21894",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "bdec25a27a338d2119ccdc4eefde4244d2c4cc13",
@@ -3886,6 +3902,7 @@ S107_TREE = "23c5b91654e67add4c54401e43b45840f7db6b57"
 
 
 def s107_predecessor_rows(rows):
+    rows = s108_predecessor_rows(rows)
     restored = restore_rows(rows, S107_ORIGINALS, set())
     assert git_tree(restored) == S107_TREE
     return restored
@@ -4120,7 +4137,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105", "S106", "S107", "S108"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4159,6 +4176,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S108_TAIL)
+    raw = raw[:-len(S108_TAIL)]
+    assert blob_id(raw) == S108_ORIGINALS[path]
     assert raw.endswith(S107_TAIL)
     raw = raw[:-len(S107_TAIL)]
     assert blob_id(raw) == S107_ORIGINALS[path]
@@ -19152,6 +19172,14 @@ def s87_review(rows, record):
     assert c09_1_digest(scope106) == "5dc0d716d3ff55e4103da515e0ba55f5484363fad93472325a0d3066e3ef7b1d"
     capture106 = "tests/structural_organization/test_f2k5b_occurrence_observation.py"
     assert tracked[capture106] == blob_id((ROOT/capture106).read_bytes()) == "5b2bc5c4f373a48b759af2ea403957bed03ade32"
+    s108_controls()
+    scope108 = s108_scope(selected)
+    assert len(scope108) == 42 and len(scope108 & alternate) == 13
+    assert c09_1_digest(scope108) == "994af1979b16a573ebf1af1c4a8ea81e6005e06b0d6fe7ca6e5123ee9c505f40"
+    record("s108_review",json.dumps(dict(predecessor=S108_TREE,inventory=c09_1_digest(scope108),
+        summary_sha256="028eca0800d91f049364d763dda866aaeab7ff75ef51156ee2e36f2c2c6124fc",
+        sites=list(range(96,106)),ids=len(scope108),historical_E=len(scope108 & alternate),
+        wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s107_review",json.dumps(dict(predecessor=S107_TREE,inventory=c09_1_digest(scope106),
         summary_sha256="9dbd8502b04cfc248bd9afc08b44493fa176a2e1fd64db4bf587fda565135bd7",
         sites=list(range(92,96)),ids=len(scope106),historical_E=len(scope106 & alternate),
@@ -19245,6 +19273,66 @@ def s87_review(rows, record):
     record("s87_review",json.dumps(dict(ids=len(selected),remaining=789,
         inventory=c09_1_digest(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
 
+
+
+def s108_scope(selected):
+    backends = ("reference", "networkx", "scipy")
+    names = {"p5_owned_alias_old"} | {"p5_alias_old_"+b for b in backends}
+    names.update(f"p5_{b}_{case}" for b in backends
+                 for case in ("both_endpoints", "equal_payload", "reverse_ties"))
+    targets = {f"test_qualified_prior_control_on_actual_variant[{name}-{variant}]"
+               for name in names for variant in ("B","E")}
+    targets.update(f"test_actual_focused_control[control_{name}]" for name in names)
+    targets.update(f"test_u_reapply_comparative_controls[{name}]"
+                   for name in ("legacy_alias_reverse","trusted_alias","trusted_bypass"))
+    return {k for k in selected if k.split("::")[-1] in targets}
+
+
+def s108_expected():
+    # These IDs are specific to the recorded P5 fixtures and their tied path order.
+    first = "edge:97da501141ba4d16d7fdca94"
+    second = "edge:3102d64f6862a6482de13356"
+    fingerprint = "graph:74aff156ea9bd4390e996893b07ad3e4"
+    edges = (("a","b","R",{"variant":0},{}),)*2
+    return {
+        "96": (2, True, True, True, edges),
+        "97": (2, (first,), True),
+        "98": (2, True, True, True, edges),
+        "99": (2, False, False, False, edges),
+        "100": (2, (first,), None),
+        "101": tuple((fingerprint, (("a","b","R",eid,1),)) for eid in (first,second)),
+        "102": (2, (("a","b",first), ("b","a",first))),
+        "103": (2, False, True, False, edges),
+        "104": (2, False, True, False, edges),
+        "105": (2, (first,), None),
+    }
+
+
+def s108_checked_signature(site, observed):
+    """Compare a P5 observation against pinned identity flags, payloads and ordered evidence."""
+    from audit_engine.semantic_audit.graph.backend.optional_backend_support import projection_equal
+    fixtures = s108_expected()
+    if site not in fixtures or not projection_equal(observed, fixtures[site]):
+        raise ValueError(site)
+
+
+def s108_controls():
+    for site, value in s108_expected().items():
+        s108_checked_signature(site, value)
+        faults = [value[:-1]]
+        if site == "101":
+            faults.append(value[::-1])
+        else:
+            faults.append((2.0, *value[1:]))
+            if len(value) == 5:
+                faults.extend(value[:i]+(not value[i],)+value[i+1:] for i in (1,2,3))
+            elif site == "102":
+                faults.append((2, value[1][::-1]))
+            else:
+                faults.append((2, ("unrelated",), value[2]))
+        for fault in faults:
+            with pytest.raises(ValueError, match="^"+site+"$"):
+                s108_checked_signature(site, fault)
 
 
 def s107_checked_binding(case, site, observed, index, backend):

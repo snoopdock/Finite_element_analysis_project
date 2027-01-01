@@ -2972,3 +2972,11 @@ S1.104–106 classify 18,722 disjoint gaps. Another 17,920 are outside these rev
 Sites 92–95 account for 1,119 gaps across the same 162 IDs as S1.106. The review covers 211 request bindings, 395 expansion ordinals and directions, 395 effective selectors and 118 reference batch checks. The isolated predicates rejected 2,762 ordinary changes and accepted 1,473 substitutions involving numeric equality or false values in place of the empty list. The new test helper checks the observed field types and values against the fixture, enumeration index and reference capture format. Production and historical observers remain unchanged.
 
 There are 754 current visits. Of 274 routes, 101 match once, 25 have two historical sequences for one current sequence and 148 have no selected visits. Keep 62 historical E IDs separate. S1.104–107 classify 19,841 disjoint gaps with 16,801 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.108 — Repeated edges, ownership, path order and evidence identity
+
+[Review and occurrence ledger](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_108/) · Summary SHA-256 028eca0800d91f049364d763dda866aaeab7ff75ef51156ee2e36f2c2c6124fc
+
+Sites 96–105 contribute 72 gaps across 42 IDs, including 13 historical E IDs. Keep six existing M links at site 96 separate. The isolated assertions rejected 186 of 294 changes on gap visits. The test helper checks fixture-specific graph and edge identity, payloads, typed counts, ordered steps and evidence IDs. Reversed ties can share a fingerprint and endpoints while selecting different evidence. The reference service copies the graph and preserves the internal alias. Optional engines separate the two edge objects. Production and legacy observers remain unchanged.
+
+Across 274 current routes, 32 have one matching sequence, three have one current sequence for two historical copies, and 239 have no selected visits. Keep all 62 historical E routes separate. S1.104–108 classify 19,913 disjoint gaps with 16,729 outside review. All 36,642 remain unmatched for credit and all 336 wrapper failures remain open. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
