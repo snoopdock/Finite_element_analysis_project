@@ -1,0 +1,27 @@
+{
+  "candidate": "a416e5a74cd0bf6ad25213478dfdd65daf1516de",
+  "checked_rejected": 211,
+  "credit": 0,
+  "legacy_accepted": {
+    "empty_path": 6,
+    "extra_position": 10,
+    "float_count": 20,
+    "other_evidence": 8,
+    "swap_paths": 6,
+    "wrong_source": 27
+  },
+  "preliminary": "9ca99c9d9ad3220e95e43603572ee183fc04d78a60886ef9b9c1e7bb437bb5ae",
+  "replay": "a2603b90ca37ba40ffd96d7c7b275edb47a26fa2badf3fbd6aa4281ff07c4ca0",
+  "sites": {
+    "100": 6,
+    "101": 6,
+    "102": 6,
+    "103": 2,
+    "104": 2,
+    "105": 2,
+    "96": 17,
+    "97": 6,
+    "98": 2,
+    "99": 4
+  }
+}

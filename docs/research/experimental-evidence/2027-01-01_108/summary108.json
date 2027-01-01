@@ -1,0 +1,38 @@
+{
+  "authority": "HOLD",
+  "credit": 0,
+  "decision": "BLOCKED",
+  "historical_gap_controls": {
+    "changes_accepted": 108,
+    "isolated_rejected": 186
+  },
+  "ids": 42,
+  "ids108.csv": "19ea93f96827d3935706ce535289e5458ee868b5fc37161206d89005c2ff38df",
+  "links": {
+    "M": 6
+  },
+  "live_passes": 53,
+  "occurrences108.csv": "13ca2abf9712b95f44156a97275c15c6da00cb659b848681888e6fe7e095aca9",
+  "outside_review": 16729,
+  "probe": "e77b3eec2c4ce11ef4959be5d06d7e2ea9e09d899d34db9bd488f875091dc365",
+  "relations": {
+    "historical E": 62,
+    "no visits": 239,
+    "one to one": 32,
+    "two to one": 3
+  },
+  "reviewed": 72,
+  "sites": {
+    "100": 9,
+    "101": 9,
+    "102": 9,
+    "103": 3,
+    "104": 3,
+    "105": 3,
+    "96": 18,
+    "97": 9,
+    "98": 3,
+    "99": 6
+  },
+  "wrappers_open": 336
+}
