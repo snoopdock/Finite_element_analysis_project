@@ -3875,6 +3875,15 @@ S98_TAIL = "\n## S1.98 — Historical equivalence consolidation and finite closu
 S98_TREE = '08ec598abab25e116a34122b9a46e5dc412f8008'
 
 
+S105_ORIGINALS = {
+    "docs/audit-engine/AE-46-Milestone-Lineage.md": "2e636e61ee0bc033251772638e9606906d8c499d",
+    "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "79c0f7a992737999f5a82896885294ef7ac955e3",
+    "docs/audit-engine/AE-46-Structural-Organization-Roadmap.md": "d6a05f901da78bc25cbe874eede0faa62c015390",
+    "tests/structural_organization/test_f2b6_cumulative_extraction_gate.py": "c084ad9bb1f5976b8b2c9924f02070bf386f4d7c"
+}
+S105_TAIL = "\n## S1.105 — Method transformations, admission, closure binding and restoration\n\n[Occurrence ledger, dynamic calls and validation](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_105/) · Summary SHA-256 ad3a5327128da7a2b6cca40970a82efc2a6a952424a6143b7450516b93a1d1a9\n\nSites 189–194, 196–198 and 338–339 account for 4,644 gaps across 208 IDs. The historical replay matched 4,900 passes including 256 earlier prefix visits. The isolated expressions rejected 5,512 substitutions for the gap occurrences. All six argument ASTs and the reference walk prefix through relation normalization match. The two reference producers match their unified method ASTs. The three backend producers differ.\n\nThe 274 successor procedures entered registered methods 2,497 times in 268 IDs. The registered adapter candidate method ran 215 times in 66 IDs. Its historical A counterpart ran 48 times in 27 IDs. Closure construction alone cannot establish dispatch. The probe verified ten bindings after each procedure and checked exception cleanup in B, E, P, U and the current historical A comparison.\n\nTogether S1.104 and S1.105 classify 13,444 disjoint occurrences. The remaining 23,198 lie outside these two reviews. All 36,642 retain zero transfer credit. Preserve all 336 original failures. Require separate evidence for changed backend behavior and individual receiver routes. No production changes. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.\n".encode()
+S105_TREE = "3d2495b3aa07e6447d168472b47eb0db694777c6"
+
 S104_ORIGINALS = {
     "docs/audit-engine/AE-46-Milestone-Lineage.md": "d2e07880022246b24399e0b804b49f3811d8469e",
     "docs/audit-engine/AE-46-Operational-Improvement-Backlog.md": "b123e173b45f5eafbc8c535576f134a01bdfc1a8",
@@ -3941,7 +3950,14 @@ S99_TAIL = "\n## S1.99 — Source prerequisite applicability and replacement obl
 S99_TREE = '85f704dc360772a19961da8b61a83bc51ea6ad54'
 
 
+def s105_predecessor_rows(rows):
+    restored = restore_rows(rows, S105_ORIGINALS, set())
+    assert git_tree(restored) == S105_TREE
+    return restored
+
+
 def s104_predecessor_rows(rows):
+    rows = s105_predecessor_rows(rows)
     restored = restore_rows(rows, S104_ORIGINALS, set())
     assert git_tree(restored) == S104_TREE
     return restored
@@ -4071,7 +4087,7 @@ def s88_predecessor_rows(rows):
         snapshot.append(tuple(row))
     # Keep mutable manifest reads and S1.87 checks outside this pure segment.
     pins = tuple((globals()[prefix+"_TREE"],tuple(globals()[prefix+"_ORIGINALS"].items()))
-                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104"])
+                 for prefix in [f"S{i}" for i in range(88,104)] + ["S103A", "S104", "S105"])
     return [list(row) for row in s103a_verified(tuple(snapshot),pins)]
 
 
@@ -4110,6 +4126,9 @@ def s87_parent_doc(path,rows):
     raw = (ROOT/path).read_bytes()
     assert blob_id(raw) == {p:h for p,_,h in rows}[path]
     assert hashlib.sha256(raw[:n]).hexdigest() == old
+    assert raw.endswith(S105_TAIL)
+    raw = raw[:-len(S105_TAIL)]
+    assert blob_id(raw) == S105_ORIGINALS[path]
     assert raw.endswith(S104_TAIL)
     raw = raw[:-len(S104_TAIL)]
     assert blob_id(raw) == S104_ORIGINALS[path]
@@ -19078,6 +19097,19 @@ def s87_review(rows, record):
     }
     for path, oid in sources104.items():
         assert tracked[path] == blob_id((ROOT/path).read_bytes()) == oid
+    scope105 = adjacency98 | producer98
+    assert scope104 - scope105 == mutants and set(selected) - scope105 == blob98
+    assert len(scope105) == 208
+    assert c09_1_digest(scope105) == "8ef40ba4660f5ca91843a59ab2cc65a1a3c95fa59deda91a2a7eb9ca868f11f1"
+    # Evaluate the real owner cell rather than relying on the synthetic compiler label.
+    from audit_engine.semantic_audit.graph.backend.adapter_traversal import NativeAdapterGraphTraversalEngine
+    owner = NativeAdapterGraphTraversalEngine
+    method = owner._candidate_edges
+    assert method.__closure__[method.__code__.co_freevars.index("__class__")].cell_contents is owner
+    record("s105_review",json.dumps(dict(predecessor=S105_TREE,inventory=c09_1_digest(scope105),
+        summary_sha256="ad3a5327128da7a2b6cca40970a82efc2a6a952424a6143b7450516b93a1d1a9",
+        sites=[189,190,191,192,193,194,196,197,198,338,339],ids=len(scope105),prefix=len(blob98)*2,
+        owner=owner.__name__,wrappers_open=len(selected),credit=0,decision="BLOCKED",authority="HOLD"),sort_keys=True))
     record("s104_review",json.dumps(dict(predecessor=S104_TREE,inventory=c09_1_digest(scope104),
         summary_sha256="12c7add3ecc8668133158a71911bfe46f424e8664ff0ceaeec998f3e0c5eac24",
         sites=[187,195,283,284,337],ids=len(scope104),prefix=len(blob98)*6,

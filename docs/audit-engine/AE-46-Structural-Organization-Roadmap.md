@@ -3343,3 +3343,13 @@ The five sites cover 8,800 gaps in 216 IDs. The replay matched all 9,568 selecte
 The 274 successor routes invoked only site 195 of these five, with 1,380 historical A comparison visits. In 48 IDs twelve historical visits became six. Keep the 576 affected occurrences separate. Another 20 checks concern mutation construction. All five producer argument lists match the registered source. All three module ASTs differ after removing producers. Require specific evidence for changed logic, mutation reach and repeated visits before any transfer.
 
 This classifies 8,800 gaps and leaves 27,842 outside this review. All 36,642 remain unmatched for credit. Preserve the 336 original failures. No production change. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
+
+## S1.105 — Method transformations, admission, closure binding and restoration
+
+[Occurrence ledger, dynamic calls and validation](https://github.com/snoopdock/Finite_element_analysis_project/tree/main/docs/research/experimental-evidence/2027-01-01_105/) · Summary SHA-256 ad3a5327128da7a2b6cca40970a82efc2a6a952424a6143b7450516b93a1d1a9
+
+Sites 189–194, 196–198 and 338–339 account for 4,644 gaps across 208 IDs. The historical replay matched 4,900 passes including 256 earlier prefix visits. The isolated expressions rejected 5,512 substitutions for the gap occurrences. All six argument ASTs and the reference walk prefix through relation normalization match. The two reference producers match their unified method ASTs. The three backend producers differ.
+
+The 274 successor procedures entered registered methods 2,497 times in 268 IDs. The registered adapter candidate method ran 215 times in 66 IDs. Its historical A counterpart ran 48 times in 27 IDs. Closure construction alone cannot establish dispatch. The probe verified ten bindings after each procedure and checked exception cleanup in B, E, P, U and the current historical A comparison.
+
+Together S1.104 and S1.105 classify 13,444 disjoint occurrences. The remaining 23,198 lie outside these two reviews. All 36,642 retain zero transfer credit. Preserve all 336 original failures. Require separate evidence for changed backend behavior and individual receiver routes. No production changes. OI-10, OI-11 and OI-12 OPEN. C09 BLOCKED. Authority HOLD.
